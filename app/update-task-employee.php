@@ -23,7 +23,7 @@ if (isset($_POST['id']) && isset($_POST['status']) && $_SESSION['role'] == 'empl
     
        include "Model/Task.php";
 
-       $data = array($status, $id);
+       $data = array($status, $id, $_SESSION['id']);
        update_task_status($conn, $data);
 
        $em = "Task updated successfully";
