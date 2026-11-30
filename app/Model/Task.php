@@ -110,7 +110,7 @@ function update_task($conn, $data){
 }
 
 function update_task_status($conn, $data){
-	$sql = "UPDATE tasks SET status=? WHERE id=?";
+	$sql = "UPDATE tasks SET status=? WHERE id=? AND assigned_to=?";
 	$stmt = $conn->prepare($sql);
 	$stmt->execute($data);
 }
